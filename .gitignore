@@ -1,0 +1,6 @@
+work/
+pkg/
+src/
+*.pkg.tar.zst*
+*.sig
+ccache/
