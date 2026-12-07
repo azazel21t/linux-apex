@@ -238,7 +238,9 @@ validpgpkeys=(
 if _is_lto_kernel; then
     # pahole needs the --lang_exclude fix for merged LTO CUs to generate
     # BTF for Rust modules
-    makedepends+=(clang llvm lld 'pahole>=1:1.32-2')
+    # Arch ships 1:1.32-1 (the -2 pkgrel is CachyOS-repo-only); upstream 1.32
+    # already has the --lang_exclude fix for Rust BTF under LTO
+    makedepends+=(clang llvm lld 'pahole>=1:1.32')
     source+=("${_patchsource}/misc/dkms-clang.patch")
     BUILD_FLAGS=(
         CC=clang
@@ -665,7 +667,7 @@ _package-headers() {
     if _is_lto_kernel; then
         provides+=(linux-cachyos-lto-headers=$_kernver)
         replaces=(linux-cachyos-lto-headers)
-        depends+=(clang llvm lld 'pahole>=1:1.32-2')
+        depends+=(clang llvm lld 'pahole>=1:1.32')
     fi
 
     cd "${_srcname}"

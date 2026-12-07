@@ -36,7 +36,7 @@ jobs:
           echo 'builder ALL=(ALL) NOPASSWD: ALL' >> /etc/sudoers
           chmod -R a+rw .
           sed -i 's/^#MAKEFLAGS=.*/MAKEFLAGS="-j$(nproc)"/' /etc/makepkg.conf
-          sed -i 's/^#PACKAGER=.*/PACKAGER="APEX Linux GitHub Actions"/' /etc/makepkg.conf
+          sed -i 's/^#PACKAGER=.*/PACKAGER="APEX Linux CI <apex@localhost>"/' /etc/makepkg.conf
           sed -i 's/^!ccache/ccache/' /etc/makepkg.conf
           sudo -u builder mkdir -p "$CCACHE_DIR"
 
