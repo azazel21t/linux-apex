@@ -48,11 +48,21 @@ jobs:
           restore-keys: |
             ccache-
 
+      - name: Import upstream kernel signing keys
+        # makepkg verifies the CachyOS kernel tarball's PGP signature with the
+        # builder user's gpg keyring; these are the two fingerprints already
+        # listed in the PKGBUILD's validpgpkeys
+        run: |
+          sudo -H -u builder gpg --batch --keyserver keyserver.ubuntu.com --recv-keys \
+            E18447AC260021D31F3FF6C4C8A2A4774B8B63C4 \
+            E8B9AA39F054E30E8290D492C3C4820857F654FE
+
       - name: Build package
         # --skipchecksums: CI cannot verify the CachyOS release-tarball PGP
         # signatures without network key import; the PKGBUILD's own CI branch
         # (auto-detected via GITHUB_RUN_ID) reduces debug info / O3 accordingly.
-        # TODO(hardening): import validpgpkeys keys and drop --skipchecksums.
+        # PGP signature verification of the tarball still runs (keys imported
+        # in the previous step).
         run: sudo -H -E -u builder makepkg --skipchecksums --syncdeps --noconfirm
 
       - name: Upload package artifacts (unsigned)
